@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   ChevronLeft,
@@ -235,6 +236,15 @@ export default function CalendarPage() {
                         )}>
                           {assessment.message}
                         </p>
+                      )}
+                      {assessment.state === 'gap' && (
+                        <Link
+                          href={`/dashboard/refill-help?supply=${encodeURIComponent(item.id)}`}
+                          className="flex w-fit items-center gap-1.5 min-h-[44px] text-xs font-semibold text-primary hover:text-primary-deep transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded"
+                        >
+                          <span>{t('refillHelp.whatToDo')}<span className="sr-only">: {item.name}</span></span>
+                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        </Link>
                       )}
 
                       <a

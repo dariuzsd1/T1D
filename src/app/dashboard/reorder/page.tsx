@@ -17,7 +17,7 @@ import { useProfile } from '@/components/profile/ProfileProvider'
 import { trackEvent } from '@/lib/analytics'
 import { BackButton } from '@/components/ui/BackButton'
 import {
-  CheckCircle2, ExternalLink, Truck, Copy, Share2, Printer, Check, Pill,
+  CheckCircle2, ExternalLink, Truck, Copy, Share2, Printer, Check, Pill, CircleHelp, ArrowRight,
 } from 'lucide-react'
 import {
   buildRefillText,
@@ -324,6 +324,21 @@ export default function ReorderPage() {
           </ul>
         </section>
       )}
+
+      {/* Always here, not only on a forecast gap: a pharmacy can reject any refill. */}
+      <Link
+        href="/dashboard/refill-help"
+        className="flex items-center gap-3 bg-surface border border-line rounded-3xl p-6 hover:border-primary/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <span className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
+          <CircleHelp className="w-5 h-5 text-primary" aria-hidden="true" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-ink">{t('refillHelp.linkTitle')}</span>
+          <span className="block text-sm text-muted">{t('refillHelp.linkBody')}</span>
+        </span>
+        <ArrowRight className="w-4 h-4 text-faint shrink-0" aria-hidden="true" />
+      </Link>
 
       {/* Where to buy — honest hand-off. The app does NOT place orders; these open
           the supplier's own site (most need a prescription on file + a login). */}
