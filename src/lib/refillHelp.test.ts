@@ -68,6 +68,16 @@ describe('helpSectionsFor', () => {
   })
 })
 
+describe('state programs', () => {
+  it('does not send anyone to the Maine program, repealed 2027-01-01', () => {
+    for (const dict of [en, fr, es]) {
+      expect(dict['refillHelp.statePrograms']).toMatch(/Minnesota/)
+      expect(dict['refillHelp.statePrograms']).toMatch(/Colorado/)
+      expect(dict['refillHelp.statePrograms']).not.toMatch(/Maine/)
+    }
+  })
+})
+
 describe('saved checks', () => {
   const now = new Date('2026-12-29T12:00:00Z')
 
