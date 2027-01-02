@@ -16,8 +16,10 @@
  *    on amount and on which drugs count.
  *  - Phone numbers: novocare.com, insulins.lilly.com, and Sanofi's 2025-09-26
  *    press release.
- *  - State 30-day programs: ncsl.org. Maine's statute text was only effective
- *    until 2027-01-01, so confirm that one first.
+ *  - State 30-day programs: ncsl.org, which may still list Maine. Its program
+ *    (32 MRSA 13725) was repealed 2027-01-01, so it is left out. Maine still
+ *    allows a pharmacist emergency refill of at least 30 days (32 MRSA
+ *    13786-D), with no price cap; the emergencyRefill step covers that.
  *
  * Pure module: no I/O, no React.
  */
